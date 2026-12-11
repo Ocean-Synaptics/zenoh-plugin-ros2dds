@@ -68,4 +68,4 @@ jobs:
           sha256sum *.deb > SHA256SUMS
           gh release create "${GITHUB_REF_NAME}" *.deb SHA256SUMS -R "${GITHUB_REPOSITORY}" \
             --title "${GITHUB_REF_NAME}" \
-            --notes "zenoh-bridge-ros2dds ${GITHUB_REF_NAME%%-fusion.*} with the matching-listener fix for eclipse-zenoh/zenoh-plugin-ros2dds#700."
+            --notes "zenoh-bridge-ros2dds ${GITHUB_REF_NAME%%-fusion.*} with two route fixes: a matching listener does not outlive its route (eclipse-zenoh/zenoh-plugin-ros2dds#700), and a route keeps its DDS Reader while any Subscriber still matches it."
